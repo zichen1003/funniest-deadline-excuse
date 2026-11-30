@@ -25,8 +25,9 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(EXCUSE + "\n")
     # The grader collects the output as another user: leave it world-readable.
+    # (Never chmod /output itself: the grader mounts it owned by root and a
+    # chmod of it fails with EPERM, which exits the run with code 1.)
     os.chmod(OUTPUT_PATH, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
-    os.chmod(OUTPUT_DIR, 0o755)
 
 
 if __name__ == "__main__":
